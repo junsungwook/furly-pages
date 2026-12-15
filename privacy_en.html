@@ -26,7 +26,7 @@
     .header .logo {
       font-size: 32px;
       font-weight: 800;
-      color: #F4A261;
+      color: #9A4819;
     }
     .header h1 {
       font-size: 24px;
@@ -42,7 +42,7 @@
     }
     p, ul {
       font-size: 15px;
-      color: #8B7355;
+      color: #69563F;
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
@@ -53,9 +53,9 @@
       padding-top: 20px;
       border-top: 1px solid #E9C46A;
       font-size: 13px;
-      color: #8B7355;
+      color: #69563F;
     }
-    a { color: #2A9D8F; overflow-wrap: anywhere; text-decoration: none; }
+    a { color: #11695F; overflow-wrap: anywhere; text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid #5D4E37; outline-offset: 3px; }
     .nav { display: flex; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-bottom: 32px; font-size: 14px; }
@@ -64,6 +64,11 @@
     p a[href^="mailto:"]::after { position: absolute; top: 50%; right: -4px; left: -4px; height: 44px; transform: translateY(-50%); content: ""; }
     @media (max-width: 480px) { .container { padding-right: 16px; padding-left: 16px; } .nav { align-items: stretch; flex-direction: column; } .nav a { justify-content: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    .nav.languages { flex-direction: row; gap: 0 16px; margin: 0 0 16px; }
+    .languages [aria-current] { font-weight: 700; text-decoration: underline; }
+    .notice { padding: 16px; background: #FFFDF8; border-left: 4px solid #11695F; overflow-wrap: anywhere; }
+    .notice p { margin: 6px 0 0; }
+    .notice a { display: inline-block; padding: 10px 0; font-size: 14px; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -72,10 +77,27 @@
       <div class="logo">Furly</div>
       <h1>Privacy Policy</h1>
     </div>
+    <nav class="nav languages">
+      <a lang="ko" hreflang="ko" href="privacy.html">한국어</a>
+      <a lang="en" hreflang="en" href="privacy_en.html" aria-current="page">English</a>
+      <a lang="ja" hreflang="ja" href="privacy_ja.html">日本語</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="privacy_zh.html">繁體中文</a>
+      <a lang="de" hreflang="de" href="privacy_de.html">Deutsch</a>
+      <a lang="fr" hreflang="fr" href="privacy_fr.html">Français</a>
+      <a lang="es" hreflang="es" href="privacy_es.html">Español</a>
+      <a lang="it" hreflang="it" href="privacy_it.html">Italiano</a>
+      <a lang="pt" hreflang="pt" href="privacy_pt.html">Português</a>
+    </nav>
     <div class="nav">
       <a href="index.html">Home</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Service</a>
     </div>
+
+    <aside class="notice">
+      <strong><time datetime="2026-12-15">Privacy information updated on December 15, 2026</time></strong>
+      <p>This update explains how family sharing, temporary care, notifications and account deletion already work. It does not authorize new uses of your data.</p>
+      <a href="https://github.com/junsungwook/furly-pages/blob/047d516e2d1e8a40050fbc0c56d7164e5547906b/privacy_en.html">Previous public policy · July 17, 2026</a>
+    </aside>
 
     <h2>Article 1 (Personal Information We Collect)</h2>
     <p>Furly collects the following personal information to provide its services:</p>
@@ -84,6 +106,9 @@
       <li><strong>Optional:</strong> Pet information (name, species, breed, date of birth, photos)</li>
       <li><strong>Service usage records:</strong> Care logs, health records (vaccinations, deworming, weight), and bathroom logs</li>
     </ul>
+    <p>When you use these features, we process your display name, family membership, assigned tasks, notes, photos, vet expenses and receipt images. We store the family invitation code, its expiry and the accounts that sent and accepted the invitation.</p>
+    <p>Temporary care on the web requires your own Google account. Supabase authenticates you. Even before you accept an invitation, Furly uses your account ID and verified email address to find or create your profile.</p>
+    <p>To control access and prevent duplicate entries, we store a hash of the invitation code, the owner and caregiver account IDs, the pet, dates, time zone, selected tasks and request IDs. The task, completion time, recorder ID and temporary care label remain in the pet’s records after the visit and are available to authorized family members. If the owner opts in, the app saves only the tasks and duration for future invitations on this device, by account and pet.</p>
 
     <h2>Article 2 (Purpose of Collection)</h2>
     <p>Collected personal information is used for the following purposes:</p>
@@ -94,7 +119,8 @@
     </ul>
 
     <h2>Article 3 (Retention Period)</h2>
-    <p>① Personal information is deleted immediately upon account termination.</p>
+    <p>① When account deletion is complete, we remove your profile, pets you registered and their records, push tokens, preferences and usage events from Furly. Care and health entries you made for someone else’s pet may remain after we remove your author ID, name and photo links. Free text may still contain identifying details.</p>
+    <p>Temporary access ends when the visit expires or either person ends it. Ending it early deletes the visit and linked requests. We clear expired invitations and their request data in batches when new invitations are issued. Completed care entries are kept separately.</p>
     <p>② Where retention is required by applicable law, data is retained for the prescribed period:</p>
     <ul>
       <li>Records of contracts or withdrawal of offers under consumer protection law: 5 years</li>
@@ -105,11 +131,14 @@
     <p>① Furly does not sell your personal information to third parties.</p>
     <p>② The following third-party services are used to operate the service:</p>
     <ul>
-      <li><strong>Supabase:</strong> Database hosting and authentication</li>
-      <li><strong>RevenueCat:</strong> In-app subscription and payment processing</li>
+      <li><strong>Supabase</strong> — Account authentication, database and file storage</li>
+      <li><strong>RevenueCat</strong> — Verifying purchases, restores and subscription access using your account ID and store transaction data. The app store processes payments.</li>
       <li><strong>Apple / Google:</strong> Social login authentication</li>
+      <li><strong>Vercel</strong> — Hosting and request processing for invitations and temporary care on the web</li>
     </ul>
     <p>③ Information may be disclosed to relevant authorities when required by law.</p>
+    <p>Family members with access to a pet can see its care and health records, photos, who recorded each task and who is on duty. An accepted temporary caregiver can only see the pet’s name and assigned tasks, times and completion status during the agreed period. This invitation does not grant access to health records or the family list.</p>
+    <p>If you export a PDF or CSV or add an event to your calendar, the destination you select may keep a copy. Deleting your Furly account does not remove those copies.</p>
 
     <h2>Article 5 (Your Rights)</h2>
     <p>You may exercise the following rights at any time:</p>
@@ -117,31 +146,39 @@
       <li>Request to access your personal information</li>
       <li>Request to correct your personal information</li>
       <li>Request to delete your personal information</li>
-      <li>Account deletion (in-app Settings → Delete Account)</li>
+      <li>Delete your account in the app settings. Cancel any active subscription separately in the store where you bought it.</li>
     </ul>
     <p>Requests can be made through in-app settings or by email at <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a>.</p>
+    <p>You can request that we stop processing your data or withdraw consent by contacting us, even if you only used the web. You can turn off alerts in your device settings. Ending a visit or signing out does not delete your account.</p>
 
     <h2>Article 6 (Security Measures)</h2>
     <p>Furly takes the following measures to protect your personal information:</p>
     <ul>
       <li>SSL/TLS encrypted communications</li>
       <li>Supabase Row Level Security (RLS) enforcement</li>
-      <li>Encrypted password storage</li>
+      <li>Apple or Google authenticates your sign-in. Furly does not receive your password for these services.</li>
       <li>Collection of only the minimum necessary personal information</li>
     </ul>
 
     <h2>Article 7 (Cookies and Tracking)</h2>
-    <p>Furly does not use cookies, web beacons, or tracking tools. We do not track users via advertising SDKs or analytics tools. To improve checkout, we store only paywall source, selected plan, and purchase or restore outcome on our own server; no pet, health, or note content is included.</p>
+    <p>Temporary care uses essential secure cookies for the sign-in verifier and invitation code for up to 10 minutes, then the access token and invitation code for up to 1 hour. The web service does not store a refresh token. Signing out clears these cookies in this browser. Ending the visit and deleting your account are separate actions.</p>
+    <p>We mark each invitation accepted online with the acceptance date (UTC) and a flag for the first care entry made online. After visit data is cleared, we retain counts of acceptances and first entries by acceptance date without identifiers.</p>
+    <p>We do not track users for advertising. To improve Furly we log app events with the account ID, time, feature, entry point and selected plan when applicable. Examples include sign-in, setup, invitations, assignment changes, quick entries, sync, notification readiness, opening reports, using PDF preview and sharing controls, purchases and restores. These events exclude pet and health data, free text, document contents and tokens.</p>
+    <p>For family notifications and background updates, we process notification settings, permission status, a device ID generated by the app, app version, language and push token. We send the token and relevant account, pet and task IDs through Apple APNs on iOS and Google FCM on legacy Android clients. Messages may include the sender’s display name, pet’s name and task.</p>
 
-    <h2>Article 8 (Children's Privacy)</h2>
-    <p>① Furly does not knowingly collect personal information from children under the age of 13.</p>
-    <p>② If we become aware that a child under 13 has used our service, the account and associated personal information will be deleted immediately.</p>
+    <h2>Article 8 (AI Features and Google Gemini Processing)</h2>
+    <p>Furly retired AI questions and generated care hints on 2026-11-23. Furly no longer sends questions or pet records to Google Gemini, including requests from older app versions.</p>
 
-    <h2>Article 9 (Policy Updates)</h2>
+    <h2>Article 9 (Children's Privacy)</h2>
+    <p>Our Terms of Service set a minimum age of 14. Local rules may require a higher age for consent or permission from a parent or legal guardian.</p>
+    <p>① Furly does not knowingly collect personal information from children under the age of 14.</p>
+    <p>② If we become aware that a child under 14 has used our service, the account and associated personal information will be deleted immediately.</p>
+
+    <h2>Article 10 (Policy Updates)</h2>
     <p>① If this policy is updated, notice will be provided through the in-app announcement section at least 7 days before the effective date.</p>
     <p>② Significant changes may be communicated individually via push notification or email.</p>
 
-    <h2>Article 10 (Contact Us)</h2>
+    <h2>Article 11 (Contact Us)</h2>
     <p>For privacy-related inquiries, please contact us at:</p>
     <ul>
       <li>Email: <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></li>
@@ -149,7 +186,6 @@
     </ul>
 
     <div class="footer">
-      <p><strong>Effective Date:</strong> July 17, 2026</p>
       <p><strong>Contact:</strong> <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></p>
     </div>
   </div>

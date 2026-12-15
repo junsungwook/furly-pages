@@ -26,7 +26,7 @@
     .header .logo {
       font-size: 32px;
       font-weight: 800;
-      color: #F4A261;
+      color: #9A4819;
     }
     .header h1 {
       font-size: 24px;
@@ -42,7 +42,7 @@
     }
     p, ul {
       font-size: 15px;
-      color: #8B7355;
+      color: #69563F;
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
@@ -53,9 +53,9 @@
       padding-top: 20px;
       border-top: 1px solid #E9C46A;
       font-size: 13px;
-      color: #8B7355;
+      color: #69563F;
     }
-    a { color: #2A9D8F; overflow-wrap: anywhere; text-decoration: none; }
+    a { color: #11695F; overflow-wrap: anywhere; text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid #5D4E37; outline-offset: 3px; }
     .nav { display: flex; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-bottom: 32px; font-size: 14px; }
@@ -64,6 +64,11 @@
     p a[href^="mailto:"]::after { position: absolute; top: 50%; right: -4px; left: -4px; height: 44px; transform: translateY(-50%); content: ""; }
     @media (max-width: 480px) { .container { padding-right: 16px; padding-left: 16px; } .nav { align-items: stretch; flex-direction: column; } .nav a { justify-content: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    .nav.languages { flex-direction: row; gap: 0 16px; margin: 0 0 16px; }
+    .languages [aria-current] { font-weight: 700; text-decoration: underline; }
+    .notice { padding: 16px; background: #FFFDF8; border-left: 4px solid #11695F; overflow-wrap: anywhere; }
+    .notice p { margin: 6px 0 0; }
+    .notice a { display: inline-block; padding: 10px 0; font-size: 14px; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -72,10 +77,27 @@
       <div class="logo">Furly</div>
       <h1>プライバシーポリシー</h1>
     </div>
+    <nav class="nav languages">
+      <a lang="ko" hreflang="ko" href="privacy.html">한국어</a>
+      <a lang="en" hreflang="en" href="privacy_en.html">English</a>
+      <a lang="ja" hreflang="ja" href="privacy_ja.html" aria-current="page">日本語</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="privacy_zh.html">繁體中文</a>
+      <a lang="de" hreflang="de" href="privacy_de.html">Deutsch</a>
+      <a lang="fr" hreflang="fr" href="privacy_fr.html">Français</a>
+      <a lang="es" hreflang="es" href="privacy_es.html">Español</a>
+      <a lang="it" hreflang="it" href="privacy_it.html">Italiano</a>
+      <a lang="pt" hreflang="pt" href="privacy_pt.html">Português</a>
+    </nav>
     <div class="nav">
       <a href="index.html">ホーム</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>
     </div>
+
+    <aside class="notice">
+      <strong><time datetime="2026-12-15">個人情報の取り扱いに関する説明を2026年12月15日に更新しました</time></strong>
+      <p>今回の更新では、家族との共有、一時預かり、通知、アカウント削除の仕組みについて、現在の取り扱いを詳しく説明しています。今回の更新により、個人情報を新たな目的で利用できるようになることはありません。</p>
+      <a href="https://github.com/junsungwook/furly-pages/blob/047d516e2d1e8a40050fbc0c56d7164e5547906b/privacy_ja.html">以前に公開したプライバシーポリシー · 2026年7月17日</a>
+    </aside>
 
     <h2>第1条（収集する個人情報）</h2>
     <p>Furlyは、サービスの提供にあたり、以下の個人情報を収集します：</p>
@@ -84,6 +106,9 @@
       <li><strong>任意項目：</strong>ペット情報（名前、種類、品種、生年月日、写真）</li>
       <li><strong>サービス利用記録：</strong>ケア記録、健康記録（予防接種、駆虫、体重）、トイレログ</li>
     </ul>
+    <p>これらの機能の利用に伴い、表示名、家族としての登録状況、担当するお世話の項目、メモ、写真、診療費、領収書の画像を取り扱います。家族の招待については、招待コードとその有効期限、招待を送ったアカウントと承諾したアカウントを保存します。</p>
+    <p>ウェブで一時預かりを利用するには、ご自身のGoogleアカウントでログインします。Supabaseが認証を行い、招待を承諾する前でも、アカウントIDと確認済みのご本人のメールアドレスを使ってFurlyのプロフィールを検索または作成します。</p>
+    <p>アクセス管理と重複記録の防止のため、招待コードのハッシュ値、オーナーと一時担当者のアカウントID、ペット、期間、タイムゾーン、選択項目、記録リクエストのIDを保存します。終了後も項目、完了時刻、記録者ID、一時預かりの印がペットの記録に残り、権限のある家族が閲覧できます。オーナーが保存を選ぶと、次回の招待用に項目と期間だけをアカウントとペットごとにこの端末に保存します。</p>
 
     <h2>第2条（個人情報の収集目的）</h2>
     <p>収集した個人情報は、以下の目的で利用します：</p>
@@ -94,7 +119,8 @@
     </ul>
 
     <h2>第3条（個人情報の保有期間）</h2>
-    <p>① 退会時には、個人情報を直ちに削除します。</p>
+    <p>① アカウントの削除が完了すると、ご本人のプロフィール、ご本人が登録したペットとその記録、プッシュトークン、各種設定、利用イベントの記録をFurlyから削除します。他の方が登録したペットについてご本人が入力したケア記録や健康記録は、記録者のIDと名前、写真へのリンクを削除したうえで残る場合があります。自由記述欄には、個人を特定できる情報が残ることがあります。</p>
+    <p>一時担当者のアクセス権は、預かり期間が満了した時点、またはオーナーか一時担当者のどちらかが一時預かりを終了した時点で失効します。期間の途中で終了すると、一時預かりのデータと関連する記録リクエストを削除します。期限切れの招待と関連するリクエストデータは、新しい招待を発行する際に順次まとめて削除します。完了したお世話の記録は別に保存します。</p>
     <p>② 関係法令により保存が必要な場合は、該当する期間中保管します：</p>
     <ul>
       <li>消費者保護に関する法令に基づく契約または申込撤回の記録：5年間</li>
@@ -105,11 +131,14 @@
     <p>① Furlyは、ユーザーの個人情報を第三者に販売しません。</p>
     <p>② サービス運営のために、以下の外部サービスを利用しています：</p>
     <ul>
-      <li><strong>Supabase：</strong>データベースホスティングおよび認証処理</li>
-      <li><strong>RevenueCat：</strong>アプリ内サブスクリプション決済処理</li>
+      <li><strong>Supabase</strong> — アカウント認証、データベースの管理、ファイルの保存</li>
+      <li><strong>RevenueCat</strong> — アカウントIDとストアの取引情報を使用し、購入、購入の復元、サブスクリプションの利用権を確認します。決済はアプリストアが処理します。</li>
       <li><strong>Apple / Google：</strong>ソーシャルログイン認証</li>
+      <li><strong>Vercel</strong> — 招待ページと一時預かりのウェブサービスのホスティングおよびリクエスト処理</li>
     </ul>
     <p>③ 法令に基づく要請がある場合は、関係機関に提供することがあります。</p>
+    <p>ペットへのアクセス権がある家族は、そのペットのケア記録や健康記録、写真、各項目の記録者や当番を確認できます。一時預かりの招待を承諾した一時担当者が確認できるのは、指定された期間中、そのペットの名前と、任されたお世話の項目、時刻、完了状況だけです。この招待では、健康記録や家族の一覧を閲覧できません。</p>
+    <p>PDFやCSVを出力したり、カレンダーに予定を追加したりすると、選択した保存先や共有先にコピーが残る場合があります。Furlyのアカウントを削除しても、そのコピーは削除されません。</p>
 
     <h2>第5条（ユーザーの権利）</h2>
     <p>ユーザーはいつでも以下の権利を行使できます：</p>
@@ -117,31 +146,39 @@
       <li>個人情報の閲覧請求</li>
       <li>個人情報の訂正請求</li>
       <li>個人情報の削除請求</li>
-      <li>退会（アプリ内設定 → アカウントの削除）</li>
+      <li>アカウントはアプリ内の設定から削除できます。ご利用中のサブスクリプションは、購入したストアで別途解約してください。</li>
     </ul>
     <p>請求はアプリ内設定またはメール（<a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a>）にて受け付けています。</p>
+    <p>ウェブのみをご利用の方も、窓口にご連絡いただくことで、個人情報の利用停止を請求したり、同意を撤回したりできます。通知は端末の設定でオフにできます。一時預かりを終了したりログアウトしたりしても、アカウントは削除されません。</p>
 
     <h2>第6条（個人情報の保護措置）</h2>
     <p>Furlyは個人情報の保護のため、以下の措置を講じています：</p>
     <ul>
       <li>SSL/TLS 暗号化通信</li>
       <li>Supabase Row Level Security（RLS）の適用</li>
-      <li>パスワードの暗号化保存</li>
+      <li>ログイン時の認証はAppleまたはGoogleが行います。Furlyがこれらのサービスのパスワードを受け取ることはありません。</li>
       <li>必要最小限の個人情報のみを収集</li>
     </ul>
 
     <h2>第7条（クッキーおよびトラッキング）</h2>
-    <p>Furlyは、クッキー、ウェブビーコン、トラッキングツールを使用しません。広告SDKや分析ツールによるユーザー追跡も行いません。購入体験の改善のため、表示元、選択プラン、購入・復元結果のみを自社サーバーに記録し、ペット・健康・メモ内容は含みません。</p>
+    <p>一時預かりのウェブ画面では、必須のセキュアCookieにログイン検証用の値と招待コードを最長10分、認証後はアクセストークンと招待コードを最長1時間保存します。ウェブでは更新トークンを保存しません。ログアウトすると、このブラウザの該当Cookieが削除されます。お世話の終了とアカウント削除には別の操作が必要です。</p>
+    <p>ウェブで承諾した日付（UTC）とウェブで初回記録があったかどうかを招待ごとに記録します。招待データの整理後も、承諾日別の承諾件数と初回記録件数を識別子なしで保持します。</p>
+    <p>広告目的の追跡は行いません。改善のため、アプリのアカウントID、時刻、機能、操作の起点、該当する場合は選択プランを記録します。対象にはログイン、初期設定、招待、担当変更、クイック記録、同期、通知の準備状況、レポート表示、PDFのプレビュー・共有操作、購入・復元結果などがあります。これらのイベントにペットや健康の情報、自由記述、文書の内容、トークンは含めません。</p>
+    <p>家族への通知とバックグラウンド更新のために、通知設定、通知の許可状況、アプリが生成した端末ID、アプリのバージョン、言語、プッシュトークンを取り扱います。iOSではAppleのAPNs、従来のAndroid版ではGoogleのFCMを通じて、トークンと、関連するアカウント、ペット、お世話の項目のIDを送信します。通知には、送信者の表示名、ペットの名前、お世話の項目が含まれることがあります。</p>
 
-    <h2>第8条（子どものプライバシー保護）</h2>
-    <p>① Furlyは、13歳未満の子どもの個人情報を収集しません。</p>
-    <p>② 13歳未満の子どもがサービスを利用していることが判明した場合、該当するアカウントおよび個人情報を直ちに削除します。</p>
+    <h2>第8条（AI機能とGoogle Geminiによる処理）</h2>
+    <p>2026-11-23にAI質問とAI生成のお世話のヒントの提供を終了しました。旧バージョンを含め、Furlyが質問やペットの記録をGoogle Geminiに送信することはありません。</p>
 
-    <h2>第9条（プライバシーポリシーの変更）</h2>
+    <h2>第9条（子どものプライバシー保護）</h2>
+    <p>利用規約では、サービスの対象は14歳以上です。お住まいの地域で、より高い同意年齢や保護者の同意が求められる場合は、その要件も適用されます。</p>
+    <p>① Furlyは、14歳未満の子どもの個人情報を収集しません。</p>
+    <p>② 14歳未満の子どもがサービスを利用していることが判明した場合、該当するアカウントおよび個人情報を直ちに削除します。</p>
+
+    <h2>第10条（プライバシーポリシーの変更）</h2>
     <p>① 本ポリシーを変更する場合は、施行日の7日前までにアプリ内のお知らせにてご案内します。</p>
     <p>② 重要な変更については、プッシュ通知またはメールにて個別にお知らせすることがあります。</p>
 
-    <h2>第10条（お問い合わせ）</h2>
+    <h2>第11条（お問い合わせ）</h2>
     <p>個人情報に関するお問い合わせは、以下の窓口までご連絡ください：</p>
     <ul>
       <li>メール：<a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></li>
@@ -149,7 +186,6 @@
     </ul>
 
     <div class="footer">
-      <p><strong>施行日：</strong>2026年7月17日</p>
       <p><strong>お問い合わせ：</strong><a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></p>
     </div>
   </div>

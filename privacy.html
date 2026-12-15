@@ -26,7 +26,7 @@
     .header .logo {
       font-size: 32px;
       font-weight: 800;
-      color: #F4A261;
+      color: #9A4819;
     }
     .header h1 {
       font-size: 24px;
@@ -42,7 +42,7 @@
     }
     p, ul {
       font-size: 15px;
-      color: #8B7355;
+      color: #69563F;
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
@@ -53,9 +53,9 @@
       padding-top: 20px;
       border-top: 1px solid #E9C46A;
       font-size: 13px;
-      color: #8B7355;
+      color: #69563F;
     }
-    a { color: #2A9D8F; overflow-wrap: anywhere; text-decoration: none; }
+    a { color: #11695F; overflow-wrap: anywhere; text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid #5D4E37; outline-offset: 3px; }
     .nav { display: flex; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-bottom: 32px; font-size: 14px; }
@@ -64,6 +64,11 @@
     p a[href^="mailto:"]::after { position: absolute; top: 50%; right: -4px; left: -4px; height: 44px; transform: translateY(-50%); content: ""; }
     @media (max-width: 480px) { .container { padding-right: 16px; padding-left: 16px; } .nav { align-items: stretch; flex-direction: column; } .nav a { justify-content: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    .nav.languages { flex-direction: row; gap: 0 16px; margin: 0 0 16px; }
+    .languages [aria-current] { font-weight: 700; text-decoration: underline; }
+    .notice { padding: 16px; background: #FFFDF8; border-left: 4px solid #11695F; overflow-wrap: anywhere; }
+    .notice p { margin: 6px 0 0; }
+    .notice a { display: inline-block; padding: 10px 0; font-size: 14px; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -72,10 +77,27 @@
       <div class="logo">Furly</div>
       <h1>개인정보처리방침</h1>
     </div>
+    <nav class="nav languages">
+      <a lang="ko" hreflang="ko" href="privacy.html" aria-current="page">한국어</a>
+      <a lang="en" hreflang="en" href="privacy_en.html">English</a>
+      <a lang="ja" hreflang="ja" href="privacy_ja.html">日本語</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="privacy_zh.html">繁體中文</a>
+      <a lang="de" hreflang="de" href="privacy_de.html">Deutsch</a>
+      <a lang="fr" hreflang="fr" href="privacy_fr.html">Français</a>
+      <a lang="es" hreflang="es" href="privacy_es.html">Español</a>
+      <a lang="it" hreflang="it" href="privacy_it.html">Italiano</a>
+      <a lang="pt" hreflang="pt" href="privacy_pt.html">Português</a>
+    </nav>
     <div class="nav">
       <a href="index.html">홈</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">이용약관</a>
     </div>
+
+    <aside class="notice">
+      <strong><time datetime="2026-12-15">개인정보 처리 안내 보완 · 2026년 12월 15일</time></strong>
+      <p>가족 공유, 임시 돌봄, 알림, 회원 탈퇴 시 개인정보를 어떻게 처리하는지 구체적으로 설명했습니다. 이번 안내로 개인정보를 새 용도로 사용할 권한을 얻는 것은 아닙니다.</p>
+      <a href="https://github.com/junsungwook/furly-pages/blob/047d516e2d1e8a40050fbc0c56d7164e5547906b/privacy.html">이전 공개 방침 보기 · 2026년 7월 17일</a>
+    </aside>
 
     <h2>제1조 (수집하는 개인정보)</h2>
     <p>Furly는 서비스 제공을 위해 다음의 개인정보를 수집합니다:</p>
@@ -84,6 +106,9 @@
       <li><strong>선택 항목:</strong> 반려동물 정보 (이름, 종류, 품종, 생년월일, 사진)</li>
       <li><strong>서비스 이용 기록:</strong> 케어 기록, 건강 기록 (예방접종, 구충제, 체중), 배변 로그</li>
     </ul>
+    <p>이용한 기능에 따라 표시 이름, 가족 참여 정보, 담당 업무, 메모, 사진, 진료비와 영수증 이미지를 처리합니다. 일반 가족 초대에는 초대 코드, 만료 시각, 초대를 보낸 계정과 수락한 계정을 저장합니다.</p>
+    <p>웹에서 임시 돌봄을 이용할 때 본인의 Google 계정으로 로그인합니다. Supabase가 계정을 인증하고, Furly는 초대 수락 전에도 계정 ID와 확인된 본인 이메일 주소로 프로필을 찾거나 만듭니다.</p>
+    <p>접근 권한과 중복 기록을 관리하기 위해 초대 코드의 해시값, 보호자와 임시 보호자의 계정 ID, 반려동물, 기간, 시간대, 선택 항목과 기록 요청 식별자를 저장합니다. 임시 돌봄이 끝나도 항목, 완료 시각, 기록자 ID와 임시 돌봄 표시가 반려동물 기록에 남아 권한이 있는 가족이 볼 수 있습니다. 보호자가 설정 저장을 선택하면 다음 초대에 쓸 항목과 기간만 계정과 반려동물별로 이 기기에 저장합니다.</p>
 
     <h2>제2조 (개인정보 수집 목적)</h2>
     <p>수집한 개인정보는 다음 목적으로 이용됩니다:</p>
@@ -94,7 +119,8 @@
     </ul>
 
     <h2>제3조 (개인정보 보유 및 이용 기간)</h2>
-    <p>① 회원 탈퇴 시 개인정보는 즉시 삭제됩니다.</p>
+    <p>① 회원 탈퇴 처리가 끝나면 펄리에서 본인 프로필, 직접 등록한 반려동물과 해당 기록, 푸시 토큰, 알림 설정과 기능 이용 이벤트를 삭제합니다. 다른 보호자가 등록한 반려동물에 남긴 돌봄·건강 기록은 작성자 ID와 이름, 사진 연결을 제거한 뒤 남을 수 있습니다. 메모에 직접 적은 개인정보는 남을 수 있습니다.</p>
+    <p>임시 돌봄 기간이 끝나거나 양쪽 중 한 사람이 종료하면 접근 권한이 사라집니다. 직접 종료하면 해당 초대와 연결된 기록 요청 정보를 삭제합니다. 기한이 지난 초대와 요청 정보는 새 초대를 발급할 때 순차적으로 삭제합니다. 이미 완료한 돌봄 기록은 별도로 보관합니다.</p>
     <p>② 관계 법령에 의해 보존이 필요한 경우 해당 기간 동안 보관합니다:</p>
     <ul>
       <li>전자상거래 등에서의 소비자 보호에 관한 법률: 계약 또는 청약철회 기록 5년</li>
@@ -105,11 +131,14 @@
     <p>① Furly는 이용자의 개인정보를 제3자에게 판매하지 않습니다.</p>
     <p>② 서비스 운영을 위해 다음의 외부 서비스를 이용합니다:</p>
     <ul>
-      <li><strong>Supabase:</strong> 데이터베이스 호스팅 및 인증 처리</li>
-      <li><strong>RevenueCat:</strong> 인앱 구독 결제 처리</li>
+      <li><strong>Supabase</strong> — 계정 인증, 데이터베이스 및 파일 보관</li>
+      <li><strong>RevenueCat</strong> — 계정 ID와 스토어 거래 정보로 구매·복원 내역과 구독 권한을 확인합니다. 결제는 앱을 구매한 스토어에서 처리합니다.</li>
       <li><strong>Apple / Google:</strong> 소셜 로그인 인증</li>
+      <li><strong>Vercel</strong> — 초대 페이지 및 임시 돌봄 웹 요청 처리</li>
     </ul>
     <p>③ 법령에 의한 요청이 있는 경우 관계 기관에 제공할 수 있습니다.</p>
+    <p>해당 반려동물에 대한 권한이 있는 가족은 돌봄·건강 기록과 사진, 기록자와 당번을 볼 수 있습니다. 임시 보호자는 초대를 수락한 뒤 약속한 기간에만 반려동물 이름과 맡은 항목, 예정·완료 시각과 상태를 볼 수 있습니다. 임시 초대로는 건강 기록이나 가족 목록을 볼 수 없습니다.</p>
+    <p>PDF나 CSV를 내보내거나 캘린더에 일정을 추가하면 선택한 앱이나 수신자가 사본을 보관할 수 있습니다. 펄리에서 탈퇴해도 이 사본은 삭제되지 않습니다.</p>
 
     <h2>제5조 (이용자의 권리)</h2>
     <p>이용자는 언제든지 다음의 권리를 행사할 수 있습니다:</p>
@@ -117,31 +146,39 @@
       <li>개인정보 열람 요청</li>
       <li>개인정보 수정 요청</li>
       <li>개인정보 삭제 요청</li>
-      <li>회원 탈퇴 (앱 내 설정 → 계정 삭제)</li>
+      <li>계정 삭제는 펄리 앱의 마이 → 설정 → 회원 탈퇴에서 신청합니다. 이용 중인 구독은 결제한 스토어에서 따로 취소해야 합니다.</li>
     </ul>
     <p>요청은 앱 내 설정 또는 이메일(<a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a>)을 통해 가능합니다.</p>
+    <p>웹만 이용한 경우에도 아래 이메일로 개인정보 처리 정지나 동의 철회를 요청할 수 있습니다. 알림은 기기 설정에서 끌 수 있습니다. 임시 돌봄을 종료하거나 로그아웃해도 계정은 삭제되지 않습니다.</p>
 
     <h2>제6조 (개인정보 보호 조치)</h2>
     <p>Furly는 개인정보 보호를 위해 다음의 조치를 취하고 있습니다:</p>
     <ul>
       <li>SSL/TLS 암호화 통신</li>
       <li>Supabase Row Level Security (RLS) 적용</li>
-      <li>비밀번호 암호화 저장</li>
+      <li>Apple 또는 Google에서 로그인 정보를 확인합니다. 펄리는 해당 계정의 비밀번호를 받지 않습니다.</li>
       <li>최소한의 개인정보만 수집</li>
     </ul>
 
     <h2>제7조 (쿠키 및 추적)</h2>
-    <p>Furly는 쿠키, 웹 비콘, 추적 도구를 사용하지 않습니다. 광고 SDK나 분석 도구를 통한 사용자 추적을 하지 않습니다. 결제 경험 개선을 위해 결제 화면 진입 경로, 선택 플랜, 구매·복원 결과만 자체 서버에 기록하며 반려동물·건강·메모 내용은 포함하지 않습니다.</p>
+    <p>임시 돌봄 웹은 필수 보안 쿠키를 사용합니다. 로그인 확인값과 초대 코드는 최대 10분, 인증 후 접근 토큰과 초대 코드는 최대 1시간 보관합니다. 웹에서 갱신 토큰은 저장하지 않습니다. 로그아웃하면 이 브라우저의 해당 쿠키가 삭제됩니다. 돌봄 종료와 계정 삭제는 별도로 진행합니다.</p>
+    <p>웹에서 수락한 날짜(UTC)와 웹에서 첫 기록을 남겼는지 여부를 초대별로 저장합니다. 초대 데이터 정리 후에도 수락일별 수락 건수와 첫 기록 건수는 식별자 없이 통계로 남습니다.</p>
+    <p>광고 추적은 하지 않습니다. 서비스 개선을 위해 앱에서 계정 ID, 시각, 기능과 진입 경로를 기록하며 요금제를 선택한 경우 해당 요금제도 기록합니다. 예를 들어 로그인, 초기 설정, 초대, 담당 변경, 빠른 기록, 동기화, 알림 준비, 리포트 열기, PDF 미리보기·공유 화면 이용, 구매·복원 결과를 집계합니다. 이 이벤트에 반려동물·건강 정보, 자유 입력, 문서 내용이나 토큰은 포함하지 않습니다.</p>
+    <p>가족 알림과 백그라운드 동기화를 위해 알림 설정과 권한 상태, 앱에서 생성한 기기 ID, 앱 버전, 언어와 푸시 토큰을 처리합니다. iOS에서는 Apple APNs, 기존 Android 앱에서는 Google FCM을 통해 토큰과 관련 계정·반려동물·돌봄 식별자를 전송합니다. 알림 내용에는 기록자나 요청자의 표시 이름, 반려동물 이름과 돌봄 항목이 포함될 수 있습니다.</p>
 
-    <h2>제8조 (아동 보호)</h2>
+    <h2>제8조 (AI 기능 및 Google Gemini 처리)</h2>
+    <p>2026-11-23에 AI 질문과 생성형 케어 힌트 제공을 종료했습니다. 구버전을 포함해 Furly는 질문이나 반려동물 기록을 Google Gemini에 전송하지 않습니다.</p>
+
+    <h2>제9조 (아동 보호)</h2>
+    <p>이용약관에 따른 기본 이용 연령은 만 14세 이상입니다. 거주 지역에서 더 높은 동의 연령이나 법정대리인 동의를 요구하면 해당 요건도 적용됩니다.</p>
     <p>① Furly는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>
     <p>② 만 14세 미만 아동이 서비스를 이용한 것이 확인되면 해당 계정과 개인정보를 즉시 삭제합니다.</p>
 
-    <h2>제9조 (개인정보처리방침 변경)</h2>
+    <h2>제10조 (개인정보처리방침 변경)</h2>
     <p>① 본 방침이 변경되는 경우, 시행일 최소 7일 전 앱 내 공지사항을 통해 안내합니다.</p>
     <p>② 중요한 변경 사항은 푸시 알림 또는 이메일을 통해 개별 통지할 수 있습니다.</p>
 
-    <h2>제10조 (문의처)</h2>
+    <h2>제11조 (문의처)</h2>
     <p>개인정보 관련 문의는 아래로 연락해 주세요:</p>
     <ul>
       <li>이메일: <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></li>
@@ -149,7 +186,6 @@
     </ul>
 
     <div class="footer">
-      <p><strong>시행일:</strong> 2026년 7월 17일</p>
       <p><strong>문의:</strong> <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></p>
     </div>
   </div>

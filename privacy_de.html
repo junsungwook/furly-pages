@@ -26,7 +26,7 @@
     .header .logo {
       font-size: 32px;
       font-weight: 800;
-      color: #F4A261;
+      color: #9A4819;
     }
     .header h1 {
       font-size: 24px;
@@ -42,7 +42,7 @@
     }
     p, ul {
       font-size: 15px;
-      color: #8B7355;
+      color: #69563F;
       margin-bottom: 8px;
       overflow-wrap: anywhere;
     }
@@ -53,9 +53,9 @@
       padding-top: 20px;
       border-top: 1px solid #E9C46A;
       font-size: 13px;
-      color: #8B7355;
+      color: #69563F;
     }
-    a { color: #2A9D8F; overflow-wrap: anywhere; text-decoration: none; }
+    a { color: #11695F; overflow-wrap: anywhere; text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid #5D4E37; outline-offset: 3px; }
     .nav { display: flex; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-bottom: 32px; font-size: 14px; }
@@ -64,6 +64,11 @@
     p a[href^="mailto:"]::after { position: absolute; top: 50%; right: -4px; left: -4px; height: 44px; transform: translateY(-50%); content: ""; }
     @media (max-width: 480px) { .container { padding-right: 16px; padding-left: 16px; } .nav { align-items: stretch; flex-direction: column; } .nav a { justify-content: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    .nav.languages { flex-direction: row; gap: 0 16px; margin: 0 0 16px; }
+    .languages [aria-current] { font-weight: 700; text-decoration: underline; }
+    .notice { padding: 16px; background: #FFFDF8; border-left: 4px solid #11695F; overflow-wrap: anywhere; }
+    .notice p { margin: 6px 0 0; }
+    .notice a { display: inline-block; padding: 10px 0; font-size: 14px; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -72,10 +77,27 @@
       <div class="logo">Furly</div>
       <h1>Datenschutzerklärung</h1>
     </div>
+    <nav class="nav languages">
+      <a lang="ko" hreflang="ko" href="privacy.html">한국어</a>
+      <a lang="en" hreflang="en" href="privacy_en.html">English</a>
+      <a lang="ja" hreflang="ja" href="privacy_ja.html">日本語</a>
+      <a lang="zh-Hant" hreflang="zh-Hant" href="privacy_zh.html">繁體中文</a>
+      <a lang="de" hreflang="de" href="privacy_de.html" aria-current="page">Deutsch</a>
+      <a lang="fr" hreflang="fr" href="privacy_fr.html">Français</a>
+      <a lang="es" hreflang="es" href="privacy_es.html">Español</a>
+      <a lang="it" hreflang="it" href="privacy_it.html">Italiano</a>
+      <a lang="pt" hreflang="pt" href="privacy_pt.html">Português</a>
+    </nav>
     <div class="nav">
       <a href="index.html">Startseite</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen</a>
     </div>
+
+    <aside class="notice">
+      <strong><time datetime="2026-12-15">Datenschutzhinweise aktualisiert am 15. Dezember 2026</time></strong>
+      <p>Diese Aktualisierung erläutert, wie die gemeinsame Nutzung in der Familie, die vorübergehende Betreuung, Benachrichtigungen und die Kontolöschung bereits funktionieren. Sie erlaubt keine neuen Verwendungszwecke für Ihre Daten.</p>
+      <a href="https://github.com/junsungwook/furly-pages/blob/047d516e2d1e8a40050fbc0c56d7164e5547906b/privacy_de.html">Zuvor veröffentlichte Datenschutzerklärung · 17. Juli 2026</a>
+    </aside>
 
     <h2>§ 1 Erhobene personenbezogene Daten</h2>
     <p>Furly erhebt zur Erbringung seiner Dienste folgende personenbezogene Daten:</p>
@@ -84,6 +106,9 @@
       <li><strong>Freiwillige Angaben:</strong> Haustierinformationen (Name, Tierart, Rasse, Geburtsdatum, Fotos)</li>
       <li><strong>Nutzungsdaten:</strong> Pflegeprotokolle, Gesundheitsaufzeichnungen (Impfungen, Entwurmung, Gewicht), Toilettenprotokolle</li>
     </ul>
+    <p>Wenn Sie diese Funktionen nutzen, verarbeiten wir Ihren Anzeigenamen, Ihre Familienzugehörigkeit in Furly, zugewiesene Aufgaben, Notizen, Fotos, Tierarztkosten und Bilder von Belegen. Bei Familieneinladungen speichern wir den Einladungscode, den Ablaufzeitpunkt und die IDs der Konten, über die die Einladung versendet und angenommen wurde.</p>
+    <p>Für die vorübergehende Betreuung im Web melden Sie sich mit Ihrem eigenen Google-Konto an. Supabase prüft Ihre Identität. Bereits vor der Annahme der Einladung sucht oder erstellt Furly anhand Ihrer Konto-ID und Ihrer bestätigten E-Mail-Adresse Ihr Profil.</p>
+    <p>Zur Zugriffssteuerung und zur Vermeidung doppelter Einträge speichern wir den Hash des Einladungscodes, die Konto-IDs von Halter und Betreuungsperson, das Tier, den Zeitraum, die Zeitzone, die ausgewählten Aufgaben und die Anfrage-IDs. Aufgabe, Abschlusszeit, ID der eintragenden Person und Kennzeichnung als vorübergehende Betreuung bleiben danach für berechtigte Familienmitglieder im Tierprofil einsehbar. Auf Wunsch des Halters speichert die App für künftige Einladungen nur die Aufgaben und die Dauer pro Konto und Tier auf diesem Gerät.</p>
 
     <h2>§ 2 Zweck der Datenerhebung</h2>
     <p>Die erhobenen personenbezogenen Daten werden zu folgenden Zwecken verwendet:</p>
@@ -94,7 +119,8 @@
     </ul>
 
     <h2>§ 3 Speicherdauer</h2>
-    <p>① Personenbezogene Daten werden bei Kontolöschung unverzüglich gelöscht.</p>
+    <p>① Mit Abschluss der Kontolöschung entfernen wir Ihr Profil, die von Ihnen registrierten Tiere und deren Aufzeichnungen, Push-Tokens, Einstellungen und Nutzungsereignisse aus Furly. Bei Pflege- und Gesundheitseinträgen, die Sie für das Tier einer anderen Person erstellt haben, entfernen wir Ihre Autoren-ID, Ihren Namen und die Verknüpfungen zu Fotos. Die Einträge selbst können erhalten bleiben. Freitexte können weiterhin Angaben enthalten, anhand derer Personen identifiziert werden können.</p>
+    <p>Der vorübergehende Zugriff endet mit Ablauf des vereinbarten Zeitraums oder sobald eine der beiden Personen die Betreuung beendet. Bei vorzeitiger Beendigung löschen wir den Betreuungsvorgang und die verknüpften Anfragen. Bei der Erstellung neuer Einladungen löschen wir abgelaufene Einladungen und die zugehörigen Anfragedaten in mehreren Durchgängen. Einträge zu erledigten Aufgaben werden separat aufbewahrt.</p>
     <p>② Soweit gesetzliche Aufbewahrungspflichten bestehen, werden die Daten für den vorgeschriebenen Zeitraum gespeichert:</p>
     <ul>
       <li>Aufzeichnungen über Verträge oder den Widerruf von Angeboten nach dem Verbraucherschutzrecht: 5 Jahre</li>
@@ -105,11 +131,14 @@
     <p>① Furly verkauft Ihre personenbezogenen Daten nicht an Dritte.</p>
     <p>② Für den Betrieb des Dienstes werden folgende Drittanbieter eingesetzt:</p>
     <ul>
-      <li><strong>Supabase:</strong> Datenbankhosting und Authentifizierung</li>
-      <li><strong>RevenueCat:</strong> Abonnement- und Zahlungsabwicklung innerhalb der App</li>
+      <li><strong>Supabase</strong> — Authentifizierung von Konten, Datenbank und Dateispeicherung</li>
+      <li><strong>RevenueCat</strong> — Prüfung von Käufen, deren Wiederherstellung und der Zugriffsrechte aus Abonnements anhand Ihrer Konto-ID und der Transaktionsdaten des jeweiligen App-Stores. Der App-Store wickelt die Zahlungen ab.</li>
       <li><strong>Apple / Google:</strong> Social-Login-Authentifizierung</li>
+      <li><strong>Vercel</strong> — Hosting und Verarbeitung von Webanfragen für Einladungen und vorübergehende Betreuung</li>
     </ul>
     <p>③ Eine Weitergabe an Behörden erfolgt, sofern dies gesetzlich vorgeschrieben ist.</p>
+    <p>Familienmitglieder mit Zugriff auf ein Tier können dessen Pflegeprotokolle, Gesundheitsaufzeichnungen und Fotos einsehen. Sie sehen auch, wer die einzelnen Aufgaben protokolliert hat und wer für sie zuständig ist. Nach Annahme einer Einladung zur vorübergehenden Betreuung sieht die Betreuungsperson nur während des vereinbarten Zeitraums den Namen des Tiers, die zugewiesenen Aufgaben, die zugehörigen Zeiten und den Erledigungsstand. Die Einladung gewährt keinen Zugriff auf Gesundheitsaufzeichnungen oder die Liste der Familienmitglieder.</p>
+    <p>Wenn Sie eine PDF- oder CSV-Datei exportieren oder einen Termin in Ihren Kalender eintragen, kann am gewählten Ziel eine Kopie gespeichert bleiben. Diese Kopien bleiben auch nach der Löschung Ihres Furly-Kontos erhalten.</p>
 
     <h2>§ 5 Ihre Rechte</h2>
     <p>Sie können jederzeit folgende Rechte geltend machen:</p>
@@ -117,31 +146,39 @@
       <li>Auskunft über Ihre personenbezogenen Daten</li>
       <li>Berichtigung Ihrer personenbezogenen Daten</li>
       <li>Löschung Ihrer personenbezogenen Daten</li>
-      <li>Kontolöschung (in der App: Einstellungen → Konto löschen)</li>
+      <li>Sie können Ihr Konto in den App-Einstellungen löschen. Kündigen Sie laufende Abonnements separat in dem Store, in dem Sie sie abgeschlossen haben.</li>
     </ul>
     <p>Anfragen können über die App-Einstellungen oder per E-Mail an <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a> gestellt werden.</p>
+    <p>Sie können uns kontaktieren, um die Einstellung der Datenverarbeitung zu verlangen oder Ihre Einwilligung zu widerrufen. Dies gilt auch, wenn Sie Furly nur im Web genutzt haben. Benachrichtigungen können Sie in den Geräteeinstellungen deaktivieren. Wenn Sie eine Betreuung beenden oder sich abmelden, bleibt Ihr Konto bestehen.</p>
 
     <h2>§ 6 Technische und organisatorische Schutzmaßnahmen</h2>
     <p>Furly trifft folgende Maßnahmen zum Schutz Ihrer personenbezogenen Daten:</p>
     <ul>
       <li>Verschlüsselte Kommunikation via SSL/TLS</li>
       <li>Supabase Row Level Security (RLS)</li>
-      <li>Verschlüsselte Speicherung von Passwörtern</li>
+      <li>Apple oder Google bestätigt Ihre Identität bei der Anmeldung. Furly erhält Ihr Passwort für diese Dienste nicht.</li>
       <li>Erhebung nur der zwingend erforderlichen Mindestdaten</li>
     </ul>
 
     <h2>§ 7 Cookies und Tracking</h2>
-    <p>Furly verwendet keine Cookies, Web-Beacons oder Tracking-Tools. Es findet keine Nutzerverfolgung über Werbe-SDKs oder Analyse-Tools statt. Zur Verbesserung des Kaufablaufs speichern wir nur Quelle, gewählten Tarif sowie Kauf- oder Wiederherstellungsergebnis auf unserem Server; keine Tier-, Gesundheits- oder Notizinhalte.</p>
+    <p>Für die Betreuung im Web speichern notwendige, sichere Cookies den Prüfwert der Anmeldung und den Einladungscode höchstens 10 Minuten, danach das Zugriffstoken und den Einladungscode höchstens 1 Stunde. Der Webdienst speichert kein Aktualisierungstoken. Die Abmeldung löscht diese Cookies in diesem Browser. Die Betreuung zu beenden und das Konto zu löschen sind separate Schritte.</p>
+    <p>Bei online angenommenen Einladungen vermerken wir den Annahmetag (UTC) und ob ein erster Eintrag im Web erfolgte. Nach der Bereinigung der Einladungsdaten behalten wir die Anzahl der Annahmen und der ersten Einträge je Annahmetag ohne Kennungen.</p>
+    <p>Wir nutzen kein Werbetracking. Zur Verbesserung der App erfassen wir Konto-ID, Zeitpunkt, Funktion, Einstiegspunkt und gegebenenfalls den gewählten Tarif. Beispiele sind Anmeldung, Einrichtung, Einladungen, Aufgabenwechsel, Schnelleinträge, Synchronisierung, Benachrichtigungsstatus, Berichtsaufrufe, PDF-Vorschau und Teilen sowie Kauf- und Wiederherstellungsergebnisse. Diese Ereignisse enthalten keine Tier- oder Gesundheitsdaten, Freitexte, Dokumentinhalte oder Tokens.</p>
+    <p>Für Familienbenachrichtigungen und Aktualisierungen im Hintergrund verarbeiten wir die Benachrichtigungseinstellungen, den Berechtigungsstatus, eine von der App erzeugte Geräte-ID, die App-Version, die Sprache und das Push-Token. Das Token und die jeweiligen Konto-, Tier- und Aufgaben-IDs übermitteln wir unter iOS über APNs von Apple und in älteren Android-Versionen von Furly über FCM von Google. Nachrichten können den Anzeigenamen der absendenden Person, den Namen des Tiers und die Aufgabe enthalten.</p>
 
-    <h2>§ 8 Datenschutz für Kinder</h2>
+    <h2>§ 8 KI-Funktionen und Verarbeitung durch Google Gemini</h2>
+    <p>Die KI-Fragefunktion und die generierten Pflegehinweise wurden am 2026-11-23 eingestellt. Furly sendet auch bei Anfragen aus älteren App-Versionen keine Fragen oder Tierdaten mehr an Google Gemini.</p>
+
+    <h2>§ 9 Datenschutz für Kinder</h2>
+    <p>Nach den Nutzungsbedingungen beträgt das Mindestalter grundsätzlich 14 Jahre. Für die Verarbeitung personenbezogener Daten gelten zusätzlich die folgenden Schutzregeln sowie örtliche Vorgaben zum Einwilligungsalter und zur Zustimmung der Erziehungsberechtigten.</p>
     <p>① Furly erhebt wissentlich keine personenbezogenen Daten von Kindern unter 16 Jahren.</p>
     <p>② Stellt sich heraus, dass ein Kind unter 16 Jahren den Dienst genutzt hat, werden das betreffende Konto und alle zugehörigen personenbezogenen Daten unverzüglich gelöscht.</p>
 
-    <h2>§ 9 Änderungen dieser Datenschutzerklärung</h2>
+    <h2>§ 10 Änderungen dieser Datenschutzerklärung</h2>
     <p>① Änderungen dieser Erklärung werden mindestens 7 Tage vor Inkrafttreten über die In-App-Benachrichtigungen angekündigt.</p>
     <p>② Wesentliche Änderungen können zusätzlich per Push-Benachrichtigung oder E-Mail mitgeteilt werden.</p>
 
-    <h2>§ 10 Kontakt</h2>
+    <h2>§ 11 Kontakt</h2>
     <p>Bei Fragen zum Datenschutz wenden Sie sich bitte an:</p>
     <ul>
       <li>E-Mail: <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></li>
@@ -149,7 +186,6 @@
     </ul>
 
     <div class="footer">
-      <p><strong>Gültig ab:</strong> 17. Juli 2026</p>
       <p><strong>Kontakt:</strong> <a href="mailto:furly.help.master@gmail.com">furly.help.master@gmail.com</a></p>
     </div>
   </div>
